@@ -3,7 +3,7 @@
 \docType{data}
 \name{msig_hallmark}
 \alias{msig_hallmark}
-\title{Hallmark gene sets in MSigDB v2023.2.}
+\title{Hallmark gene sets in MSigDB v2025.1.}
 \format{
 A list with 50 gene sets.  See \code{data_raw/msigdb.R} for details.
 }
@@ -14,7 +14,7 @@ A list with 50 gene sets.  See \code{data_raw/msigdb.R} for details.
 msig_hallmark
 }
 \description{
-Hallmark gene sets in MSigDB v2023.2.
+Hallmark gene sets in MSigDB v2025.1.
 }
 \examples{
 length(msig_hallmark)

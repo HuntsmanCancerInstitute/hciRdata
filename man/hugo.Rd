@@ -3,7 +3,7 @@
 \docType{data}
 \name{hugo}
 \alias{hugo}
-\title{Human gene synonyms from HUGO downloaded on June 13, 2024}
+\title{Human gene synonyms from HUGO downloaded on Nov 19, 2025}
 \format{
 A tibble with 3 columns: name, synonym, type column
 }
@@ -14,7 +14,7 @@ A tibble with 3 columns: name, synonym, type column
 hugo
 }
 \description{
-Human gene synonyms from HUGO downloaded on June 13, 2024
+Human gene synonyms from HUGO downloaded on Nov 19, 2025
 }
 \examples{
 hugo

@@ -1,3 +1,48 @@
+#' Human gene annotations from Ensembl release 114
+#'
+#' @format A tibble with 9 columns: id, gene_name, biotype, chromosome,
+#' start, end, strand, description, transcripts
+#' @source \code{read_biomart("human", version = 114)}
+#' @examples
+#' human114
+#' attr(human114, "downloaded")
+#' group_by(human114, biotype) %>% summarize(n=n()) %>% arrange(desc(n))
+"human114"
+
+#' Mouse gene annotations from Ensembl release 114
+#'
+#' @format A tibble with 10 columns: id, gene_name, biotype, chromosome,
+#' start, end, strand, description, transcripts, human_homolog from MGI 6.24.
+#' @source \code{read_biomart("mouse", version = 114)}.
+#'  the \code{mouse.R} file in the \code{data-raw} directory for details.
+#' @examples
+#' mouse114
+#' filter(mouse114[, c(1:4,10)], grepl(",", human_homolog))
+#' group_by(mouse114, biotype) %>%
+#'  summarize(n=n(), human_homologs = sum(!is.na(human_homolog))) %>%
+#'   arrange(desc(n))
+"mouse114"
+
+#' Fruitfly gene annotations from Ensembl release 114
+#'
+#' @format A tibble with 9 columns: id, gene_name, biotype, chromosome,
+#' start, end, strand, description, transcripts
+#' @source \code{read_biomart("fly", version = 114)}
+#' @examples
+#' fly114
+#' group_by(fly114, biotype) %>% summarize(n=n()) %>% arrange(desc(n))
+"fly114"
+
+#' Rat gene annotations from Ensembl release 114 with human homologs from Ensembl
+#'
+#' @format A tibble with 10 columns: id, gene_name, biotype, chromosome,
+#' start, end, strand, description, transcripts, human_homolog
+#' @source \code{read_biomart("rat", version = 114)}
+#' @examples
+#' rat114
+#' group_by(rat114, biotype) %>% summarize(n=n()) %>% arrange(desc(n))
+"rat114"
+
 #' Human gene annotations from Ensembl release 112
 #'
 #' @format A tibble with 9 columns: id, gene_name, biotype, chromosome,
@@ -123,7 +168,7 @@
 #' group_by(elephant112, biotype) %>% summarize(n=n()) %>% arrange(desc(n))
 "elephant112"
 
-#' Mouse and human homologs from MGI 6.23 last updated 05/28/2024
+#' Mouse and human homologs from MGI 6.24 last updated 11/11/2025
 #'
 #' @format A tibble with 4 columns:
 #' \describe{
@@ -138,7 +183,7 @@
 #' mgi
 "mgi"
 
-#' Human gene synonyms from HUGO downloaded on June 13, 2024
+#' Human gene synonyms from HUGO downloaded on Nov 19, 2025
 #'
 #' @format A tibble with 3 columns: name, synonym, type column
 #'
@@ -148,7 +193,7 @@
 #' table(hugo$source)
 "hugo"
 
-#' Hallmark gene sets in MSigDB v2023.2.
+#' Hallmark gene sets in MSigDB v2025.1.
 #'
 #' @format A list with 50 gene sets.  See \code{data_raw/msigdb.R} for details.
 #'
@@ -158,7 +203,7 @@
 #' msig_hallmark[1:3]
 "msig_hallmark"
 
-#' C2 pathways in the MSigDB v2023.2.
+#' C2 pathways in the MSigDB v2025.1.
 #'
 #' @format A list of 9 pathway databases.  See \code{data_raw/msigdb.R} for details.
 #'
@@ -168,7 +213,7 @@
 #' msig_pathways$KEGG[1:3]
 "msig_pathways"
 
-#' C3 motifs in the MSigDB v2023.2.
+#' C3 motifs in the MSigDB v2025.1.
 #'
 #' @format A list of 2 lists including transcription factor and miRNA targets.
 #' See \code{data_raw/msigdb.R} for details.
@@ -179,7 +224,7 @@
 #' msig_motifs$MIR[1:3]
 "msig_motifs"
 
-#' C4 cancer sets in the MSigDB v2023.2.
+#' C4 cancer sets in the MSigDB v2025.1.
 #'
 #' @format A list of 5 lists including CAR (Novartis carcinoma compendium),
 #' GCM (Global Cancer Map), GNF2 (Human tissue compendium),  MODULE (Gene sets from Segal 2004),
@@ -191,7 +236,7 @@
 #' msig_cancer$CAR[1:3]
 "msig_cancer"
 
-#' C5 Gene Ontology sets in the MSigDB v2023.2.
+#' C5 Gene Ontology sets in the MSigDB v2025.1.
 #'
 #' @format A list of 3 ontologies with BP, MF, and CC.  See \code{data_raw/msigdb.R} for details.
 #'
@@ -201,7 +246,7 @@
 #' msig_go$BP[1:3]
 "msig_go"
 
-#' C6 oncogenic signatures in the MSigDB v2023.2.
+#' C6 oncogenic signatures in the MSigDB v2025.1.
 #'
 #' @format A list with oncogenic signatures.  See \code{data_raw/msigdb.R} for details.
 #'
@@ -211,7 +256,7 @@
 #' msig_oncogenic[1:3]
 "msig_oncogenic"
 
-#' C7 immunologic signatures in the MSigDB v2023.2.
+#' C7 immunologic signatures in the MSigDB v2025.1.
 #'
 #' @format A list with immunologic signatures.  See \code{data_raw/msigdb.R} for details.
 #'
@@ -221,7 +266,7 @@
 #' msig_immunologic[1:3]
 "msig_immunologic"
 
-#' C8 cell type signature gene sets in the MSigDB v2023.2.
+#' C8 cell type signature gene sets in the MSigDB v2025.1.
 #'
 #' @format A list with cell type signatures.  See \code{data_raw/msigdb.R} for details.
 #'

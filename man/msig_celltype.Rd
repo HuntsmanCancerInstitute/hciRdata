@@ -3,7 +3,7 @@
 \docType{data}
 \name{msig_celltype}
 \alias{msig_celltype}
-\title{C8 cell type signature gene sets in the MSigDB v2023.2.}
+\title{C8 cell type signature gene sets in the MSigDB v2025.1.}
 \format{
 A list with cell type signatures.  See \code{data_raw/msigdb.R} for details.
 }
@@ -14,7 +14,7 @@ A list with cell type signatures.  See \code{data_raw/msigdb.R} for details.
 msig_celltype
 }
 \description{
-C8 cell type signature gene sets in the MSigDB v2023.2.
+C8 cell type signature gene sets in the MSigDB v2025.1.
 }
 \examples{
 length(msig_celltype)

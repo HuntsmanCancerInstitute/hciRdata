@@ -3,6 +3,10 @@
 # http://www.informatics.jax.org/mgihome/projects/overview.shtml
 
 ## last database update
+11/11/2025
+MGI 6.24
+28,880 rows
+
 
 05/28/2024
 MGI 6.23
@@ -27,7 +31,7 @@ MGI 6.23
 url <- "http://www.informatics.jax.org/downloads/reports/HMD_HumanPhenotype.rpt"
 # add empty column 8 to avoid parsing failures
 message("Downloading ", url)
-x <- read_tsv(url, col_names=c("human", "entrez_gene", "homologene", "x1",  "mouse", "id", "phenotype_id", "x2"))
+# x <- read_tsv(url, col_names=c("human", "entrez_gene", "homologene", "x1",  "mouse", "id", "phenotype_id", "x2"))
 
 # > ensembl 108
 x <- read_tsv(url, col_names=c("human", "entrez_gene", "mouse", "id", "mp", "x1"))
@@ -35,18 +39,21 @@ x <- read_tsv(url, col_names=c("human", "entrez_gene", "mouse", "id", "mp", "x1"
 ## duplicated mouse genes
 table(duplicated(x$mouse))
 
-
 FALSE  TRUE
-20121  9479
+20183  8697
 
 
 # Group by gene names
 mgi <- group_by(x, id, mouse) %>% summarize(n=n(), human = paste(human, collapse=",")) %>%
  ungroup() %>% filter(n !=41) %>% arrange( grepl("Rik$", mouse), mouse)
 
-## 1798 in mgi 6.23
 
 z <- filter(mgi, n>1)
+
+## 1798 in mgi 6.23
+# 1,754 in 6.24
+
+
 
 filter(z,  str_detect(human, fixed(mouse, ignore_case=TRUE)) )
 

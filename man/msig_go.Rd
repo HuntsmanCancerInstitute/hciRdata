@@ -3,7 +3,7 @@
 \docType{data}
 \name{msig_go}
 \alias{msig_go}
-\title{C5 Gene Ontology sets in the MSigDB v2023.2.}
+\title{C5 Gene Ontology sets in the MSigDB v2025.1.}
 \format{
 A list of 3 ontologies with BP, MF, and CC.  See \code{data_raw/msigdb.R} for details.
 }
@@ -14,7 +14,7 @@ A list of 3 ontologies with BP, MF, and CC.  See \code{data_raw/msigdb.R} for de
 msig_go
 }
 \description{
-C5 Gene Ontology sets in the MSigDB v2023.2.
+C5 Gene Ontology sets in the MSigDB v2025.1.
 }
 \examples{
 sapply(msig_go, length)

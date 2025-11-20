@@ -1,8 +1,44 @@
 
 ## GENE synonyms from HUGO rest service
 
+
+https://www.genenames.org/download/statistics-and-files/
+
+
+url <- "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/non_alt_loci_set.txt"
+
+hugo_raw <- read_tsv( url)
+
+## 54 columns
+colnames(hugo_raw)
+
+x <- hugo_raw[, c(2,9,11)]
+
+# alias and previous
+x1 <- filter(x[, 1:2], !is.na(alias_symbol  )) %>% separate_rows( alias_symbol, sep="\\|")
+names(x1)[1:2] <- c("name", "synonym")
+x1$type <- "alias"
+
+x2 <- filter(x[, c(1,3)], !is.na(prev_symbol  )) %>% separate_rows( prev_symbol, sep="\\|")
+names(x2)[1:2] <- c("name", "synonym")
+x2$type <- "previous"
+
+
+hugo <- bind_rows(x1, x2) %>% arrange(name, synonym )
+
+attr(hugo, "downloaded") <- Sys.Date()
+
+save(hugo, file = "hugo.rda")
+
+
+
+-----
 # Ensembl 112
 ## NEW June 13, 2024
+
+
+https://g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/non_alt_loci_set.txt
+
 
 url <- "https://g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/non_alt_loci_set.txt"
 
