@@ -3,10 +3,10 @@
 \docType{data}
 \name{rat114}
 \alias{rat114}
-\title{Rat gene annotations from Ensembl release 114 with human homologs from Ensembl}
+\title{Rat gene annotations from Ensembl release 114}
 \format{
-A tibble with 10 columns: id, gene_name, biotype, chromosome,
-start, end, strand, description, transcripts, human_homolog
+A tibble with 9 columns: id, gene_name, biotype, chromosome,
+start, end, strand, description, transcripts
 }
 \source{
 \code{read_biomart("rat", version = 114)}
@@ -15,10 +15,10 @@ start, end, strand, description, transcripts, human_homolog
 rat114
 }
 \description{
-Rat gene annotations from Ensembl release 114 with human homologs from Ensembl
+Rat gene annotations from Ensembl release 114
 }
 \examples{
 rat114
-group_by(rat114, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(rat114, biotype, sort = TRUE)
 }
 \keyword{datasets}

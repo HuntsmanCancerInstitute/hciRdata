@@ -19,6 +19,6 @@ Yeast (S. cerevisiae) gene annotations from Ensembl release 112
 }
 \examples{
 yeast112
-group_by(yeast112, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(yeast112, biotype, sort = TRUE)
 }
 \keyword{datasets}

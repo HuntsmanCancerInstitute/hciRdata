@@ -19,6 +19,6 @@ Roundworm (C. elegans) gene annotations from Ensembl release 112
 }
 \examples{
 worm112
-group_by(worm112, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(worm112, biotype, sort = TRUE)
 }
 \keyword{datasets}

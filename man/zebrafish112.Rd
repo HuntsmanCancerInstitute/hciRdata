@@ -19,6 +19,6 @@ Zebrafish gene annotations from Ensembl release 112
 }
 \examples{
 zebrafish112
-group_by(zebrafish112, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(zebrafish112, biotype, sort = TRUE)
 }
 \keyword{datasets}

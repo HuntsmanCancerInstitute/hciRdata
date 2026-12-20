@@ -20,9 +20,7 @@ Mouse gene annotations from Ensembl release 112
 }
 \examples{
 mouse112
-filter(mouse112[, c(1:4,10)], grepl(",", human_homolog))
-group_by(mouse112, biotype) \%>\%
- summarize(n=n(), human_homologs = sum(!is.na(human_homolog))) \%>\%
-  arrange(desc(n))
+dplyr::filter(mouse112[, c(1:4,10)], grepl(",", human_homolog))
+dplyr::count(mouse112, biotype, sort = TRUE)
 }
 \keyword{datasets}

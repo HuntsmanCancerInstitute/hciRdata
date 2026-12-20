@@ -19,6 +19,6 @@ Sheep gene annotations from Ensembl release 112
 }
 \examples{
 sheep112
-group_by(sheep112, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(sheep112, biotype, sort = TRUE)
 }
 \keyword{datasets}

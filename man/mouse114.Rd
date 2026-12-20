@@ -6,7 +6,7 @@
 \title{Mouse gene annotations from Ensembl release 114}
 \format{
 A tibble with 10 columns: id, gene_name, biotype, chromosome,
-start, end, strand, description, transcripts, human_homolog from MGI 6.24.
+start, end, strand, description, transcripts, human_homolog from MGI 6.14.
 }
 \source{
 \code{read_biomart("mouse", version = 114)}.
@@ -20,9 +20,7 @@ Mouse gene annotations from Ensembl release 114
 }
 \examples{
 mouse114
-filter(mouse114[, c(1:4,10)], grepl(",", human_homolog))
-group_by(mouse114, biotype) \%>\%
- summarize(n=n(), human_homologs = sum(!is.na(human_homolog))) \%>\%
-  arrange(desc(n))
+dplyr::filter(mouse114[, c(1:4,10)], grepl(",", human_homolog))
+dplyr::count(mouse114, biotype, sort = TRUE)
 }
 \keyword{datasets}

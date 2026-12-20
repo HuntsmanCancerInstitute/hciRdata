@@ -19,6 +19,6 @@ Pig gene annotations from Ensembl release 112
 }
 \examples{
 pig112
-group_by(pig112, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(pig112, biotype, sort = TRUE)
 }
 \keyword{datasets}

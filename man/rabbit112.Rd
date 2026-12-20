@@ -19,6 +19,6 @@ Rabbit gene annotations from Ensembl release 112
 }
 \examples{
 rabbit112
-group_by(rabbit112, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(rabbit112, biotype, sort = TRUE)
 }
 \keyword{datasets}

@@ -20,6 +20,6 @@ Human gene annotations from Ensembl release 114
 \examples{
 human114
 attr(human114, "downloaded")
-group_by(human114, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(human114, biotype, sort = TRUE)
 }
 \keyword{datasets}

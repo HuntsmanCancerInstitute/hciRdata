@@ -19,6 +19,6 @@ Fruitfly gene annotations from Ensembl release 114
 }
 \examples{
 fly114
-group_by(fly114, biotype) \%>\% summarize(n=n()) \%>\% arrange(desc(n))
+dplyr::count(fly114, biotype, sort = TRUE)
 }
 \keyword{datasets}
